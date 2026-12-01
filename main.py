@@ -1,12 +1,14 @@
+"""Coordina análisis, traducción, ejecución y persistencia desde el editor."""
+
 from pathlib import Path
-import interfaz
-from interfaz import ErrorAnalisis
+from diagnosticos import ErrorAnalisis
 from analizador_lexico import leer_tokens
 from analizador_sintactico import AnalizadorSintaxis
 from analizador_semantico import AnalizadorSemantico
 from codigo_intermedio import GeneradorIntermedio
 from ensamblador import traducir
 from maquina_virtual import MaquinaVirtual
+from resultados import textos_resultados
 
 BASE = Path(__file__).resolve().parent
 
@@ -38,12 +40,12 @@ def compilar(codigo, archivo):
     # recuperamos instrucciones independientes antes de detener la traduccion
     sintaxis = AnalizadorSintaxis(tokens, errores)
     arbol = sintaxis.analizar()
+    resultado['arbol'] = arbol
     errores = errores + sintaxis.errores
     if errores:
+        resultado['arbol_parcial'] = True
         resultado['errores'] = sorted(errores, key=lambda e: (e.linea, e.columna))
         return resultado
-
-    resultado['arbol'] = arbol
 
     # revisamos las variables, tipos y funciones del arbol
     semantico = AnalizadorSemantico()
@@ -98,16 +100,13 @@ def guardar_resultados(resultado):
         ruta = carpeta / nombre
         ruta.unlink(missing_ok=True)
 
-    # si no se genero ensamblador no guardamos una traduccion incompleta
-    if 'asm' not in resultado:
-        return
-
     carpeta.mkdir(parents=True, exist_ok=True)
 
-    for nombre, contenido in interfaz.textos_resultados(resultado).items():
+    for nombre, contenido in textos_resultados(resultado).items():
         (carpeta / nombre).write_text(contenido, encoding='utf-8')
 
 def main():
+    import interfaz
     codigo = ''
     archivo = 'entrada.cpp'
     pruebas = sorted((BASE / 'pruebas').glob('*.cpp'))
@@ -148,7 +147,8 @@ def main():
                     codigo = entrada
                     archivo = 'entrada.cpp'
                     resultado = {'archivo': archivo, 'codigo': codigo, 'errores': [
-                        ErrorAnalisis('ARCHIVO', 'A01', 1, 1, 'No se pudo abrir el archivo .cpp.')]}
+                        ErrorAnalisis('ARCHIVO', 'A01', 1, 1, 'No se pudo abrir el archivo .cpp.',
+                                      'Comprueba la ruta y los permisos del archivo.')]}
                     continue
             else:
                 codigo = entrada

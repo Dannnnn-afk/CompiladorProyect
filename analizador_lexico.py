@@ -1,5 +1,7 @@
+"""Reconoce tokens del subconjunto de C++ mediante una máquina de estados."""
+
 from dataclasses import dataclass
-from interfaz import ErrorAnalisis
+from diagnosticos import ErrorAnalisis
 
 @dataclass
 class Token:
@@ -46,7 +48,14 @@ def leer_tokens(codigo):
         lista_tokens.append(Token(tipo, texto, valor, fila, col))
 
     def error(clave, mensaje):
-        errores.append(ErrorAnalisis('LEXICO', clave, fila, col, mensaje))
+        sugerencias = {
+            'L01': 'Cierra el comentario con */.',
+            'L02': 'Usa #include <iostream> o #include <string>.',
+            'L03': 'Cierra las comillas en la misma línea.',
+            'L04': 'Escribe exactamente un carácter entre comillas simples.',
+            'L05': 'Elimina el carácter o usa un símbolo admitido.',
+        }
+        errores.append(ErrorAnalisis('LEXICO', clave, fila, col, mensaje, sugerencias[clave]))
 
     # los estados pendientes tambien se revisan al terminar el texto
     while posicion < len(codigo) or estado != 'inicio':
