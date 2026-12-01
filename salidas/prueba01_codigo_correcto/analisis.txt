@@ -1,0 +1,255 @@
+Tokens
+ Ln Col  Tipo         Texto
+  1   1  DIRECTIVA    '#include <iostream>'
+  2   1  using        'using'
+  2   7  namespace    'namespace'
+  2  17  std          'std'
+  2  20  ;            ';'
+  4   1  int          'int'
+  4   5  ID           'minima'
+  4  12  =            '='
+  4  14  INT          '60'
+  4  16  ;            ';'
+  6   1  float        'float'
+  6   7  ID           'calcular_promedio'
+  6  24  (            '('
+  6  25  int          'int'
+  6  29  ID           'a'
+  6  30  ,            ','
+  6  32  int          'int'
+  6  36  ID           'b'
+  6  37  )            ')'
+  7   1  {            '{'
+  8   5  int          'int'
+  8   9  ID           'suma'
+  8  14  =            '='
+  8  16  ID           'a'
+  8  18  +            '+'
+  8  20  ID           'b'
+  8  21  ;            ';'
+  9   5  return       'return'
+  9  12  ID           'suma'
+  9  17  /            '/'
+  9  19  FLOAT        '2.0f'
+  9  23  ;            ';'
+ 10   1  }            '}'
+ 12   1  int          'int'
+ 12   5  ID           'main'
+ 12   9  (            '('
+ 12  10  )            ')'
+ 13   1  {            '{'
+ 14   5  int          'int'
+ 14   9  ID           'parcial1'
+ 14  18  =            '='
+ 14  20  INT          '80'
+ 14  22  ;            ';'
+ 15   5  int          'int'
+ 15   9  ID           'parcial2'
+ 15  18  =            '='
+ 15  20  INT          '91'
+ 15  22  ;            ';'
+ 16   5  float        'float'
+ 16  11  ID           'promedio'
+ 16  20  =            '='
+ 16  22  ID           'calcular_promedio'
+ 16  39  (            '('
+ 16  40  ID           'parcial1'
+ 16  48  ,            ','
+ 16  50  ID           'parcial2'
+ 16  58  )            ')'
+ 16  59  ;            ';'
+ 17   5  int          'int'
+ 17   9  ID           'extra'
+ 17  15  =            '='
+ 17  17  INT          '0'
+ 17  18  ;            ';'
+ 18   5  for          'for'
+ 18   9  (            '('
+ 18  10  int          'int'
+ 18  14  ID           'i'
+ 18  16  =            '='
+ 18  18  INT          '0'
+ 18  19  ;            ';'
+ 18  21  ID           'i'
+ 18  23  <            '<'
+ 18  25  INT          '3'
+ 18  26  ;            ';'
+ 18  28  ID           'i'
+ 18  29  ++           '++'
+ 18  31  )            ')'
+ 19   5  {            '{'
+ 20   9  ID           'extra'
+ 20  15  +=           '+='
+ 20  18  INT          '2'
+ 20  19  ;            ';'
+ 21   5  }            '}'
+ 22   5  while        'while'
+ 22  11  (            '('
+ 22  12  ID           'extra'
+ 22  18  >            '>'
+ 22  20  INT          '5'
+ 22  21  )            ')'
+ 23   5  {            '{'
+ 24   9  ID           'extra'
+ 24  14  --           '--'
+ 24  16  ;            ';'
+ 25   5  }            '}'
+ 26   5  bool         'bool'
+ 26  10  ID           'aprobado'
+ 26  19  =            '='
+ 26  21  ID           'promedio'
+ 26  30  >=           '>='
+ 26  33  ID           'minima'
+ 26  39  ;            ';'
+ 27   5  bool         'bool'
+ 27  10  ID           'pendiente'
+ 27  20  =            '='
+ 27  22  BOOL         'false'
+ 27  27  ;            ';'
+ 28   5  cout         'cout'
+ 28  10  <<           '<<'
+ 28  13  STRING       '"Promedio: "'
+ 28  26  <<           '<<'
+ 28  29  ID           'promedio'
+ 28  38  <<           '<<'
+ 28  41  endl         'endl'
+ 28  45  ;            ';'
+ 29   5  if           'if'
+ 29   8  (            '('
+ 29   9  ID           'aprobado'
+ 29  18  &&           '&&'
+ 29  21  !            '!'
+ 29  22  ID           'pendiente'
+ 29  32  ||           '||'
+ 29  35  ID           'promedio'
+ 29  44  ==           '=='
+ 29  47  INT          '100'
+ 29  50  )            ')'
+ 30   5  {            '{'
+ 31   9  cout         'cout'
+ 31  14  <<           '<<'
+ 31  17  STRING       '"Estado: Aprobado"'
+ 31  36  <<           '<<'
+ 31  39  endl         'endl'
+ 31  43  ;            ';'
+ 32   5  }            '}'
+ 33   5  else         'else'
+ 34   5  {            '{'
+ 35   9  cout         'cout'
+ 35  14  <<           '<<'
+ 35  17  STRING       '"Estado: Reprobado"'
+ 35  37  <<           '<<'
+ 35  40  endl         'endl'
+ 35  44  ;            ';'
+ 36   5  }            '}'
+ 37   5  cout         'cout'
+ 37  10  <<           '<<'
+ 37  13  STRING       '"Puntos extra: "'
+ 37  30  <<           '<<'
+ 37  33  ID           'extra'
+ 37  39  <<           '<<'
+ 37  42  endl         'endl'
+ 37  46  ;            ';'
+ 38   5  return       'return'
+ 38  12  INT          '0'
+ 38  13  ;            ';'
+ 39   1  }            '}'
+ 40   1  FIN          ''
+
+Arbol sintactico
+└── programa
+    ├── int minima
+    │   └── int: 60
+    ├── funcion calcular_promedio: float
+    │   └── bloque
+    │       ├── int suma
+    │       │   └── operacion: +
+    │       │       ├── variable: a
+    │       │       └── variable: b
+    │       └── return
+    │           └── operacion: /
+    │               ├── variable: suma
+    │               └── float: 2.0
+    └── funcion main: int
+        └── bloque
+            ├── int parcial1
+            │   └── int: 80
+            ├── int parcial2
+            │   └── int: 91
+            ├── float promedio
+            │   └── llamada: calcular_promedio
+            │       ├── variable: parcial1
+            │       └── variable: parcial2
+            ├── int extra
+            │   └── int: 0
+            ├── for
+            │   ├── int i
+            │   │   └── int: 0
+            │   ├── operacion: <
+            │   │   ├── variable: i
+            │   │   └── int: 3
+            │   ├── asignacion: i
+            │   │   └── operacion: +
+            │   │       ├── variable: i
+            │   │       └── int: 1
+            │   └── bloque
+            │       └── asignacion: extra
+            │           └── operacion: +
+            │               ├── variable: extra
+            │               └── int: 2
+            ├── while
+            │   ├── operacion: >
+            │   │   ├── variable: extra
+            │   │   └── int: 5
+            │   └── bloque
+            │       └── asignacion: extra
+            │           └── operacion: -
+            │               ├── variable: extra
+            │               └── int: 1
+            ├── bool aprobado
+            │   └── operacion: >=
+            │       ├── variable: promedio
+            │       └── variable: minima
+            ├── bool pendiente
+            │   └── bool: False
+            ├── cout
+            │   ├── string: Promedio: 
+            │   ├── variable: promedio
+            │   └── endl
+            ├── if
+            │   ├── operacion: ||
+            │   │   ├── operacion: &&
+            │   │   │   ├── variable: aprobado
+            │   │   │   └── unario: !
+            │   │   │       └── variable: pendiente
+            │   │   └── operacion: ==
+            │   │       ├── variable: promedio
+            │   │       └── int: 100
+            │   ├── bloque
+            │   │   └── cout
+            │   │       ├── string: Estado: Aprobado
+            │   │       └── endl
+            │   └── bloque
+            │       └── cout
+            │           ├── string: Estado: Reprobado
+            │           └── endl
+            ├── cout
+            │   ├── string: Puntos extra: 
+            │   ├── variable: extra
+            │   └── endl
+            └── return
+                └── int: 0
+
+Tabla de simbolos
+Nombre               Tipo       Ambito                 Linea
+minima               int        global                 4
+a                    int        funcion calcular_promedio 1 6
+b                    int        funcion calcular_promedio 1 6
+suma                 int        funcion calcular_promedio 1 8
+parcial1             int        funcion main 1         14
+parcial2             int        funcion main 1         15
+promedio             float      funcion main 1         16
+extra                int        funcion main 1         17
+i                    int        for 2                  18
+aprobado             bool       funcion main 1         26
+pendiente            bool       funcion main 1         27

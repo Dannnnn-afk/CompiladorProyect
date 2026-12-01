@@ -1,0 +1,43 @@
+%t1 = call main()
+fin
+funcion main [] int
+%t2 = 80 + 2
+int parcial1 = %t2
+int parcial2 = 90
+%t3 = 5 + 1.5
+int extra = %t3
+%t7 = parcial1
+%t8 = parcial2
+%t6 = %t7 + %t8
+%t9 = extra
+%t5 = %t6 + %t9
+%t4 = %t5 / 2
+int promedio = %t4
+imprimir 'Promedio: '
+%t10 = promedio
+imprimir %t10
+imprimir '\n'
+retorno 0
+
+Cuadruplos
+Op | Arg. 1 | Arg. 2 | Destino
+llamar | main | [] | %t1
+fin | - | - | -
+funcion | main | [] | int
++ | 80 | 2 | %t2
+declarar | int | %t2 | parcial1
+declarar | int | 90 | parcial2
++ | 5 | 1.5 | %t3
+declarar | int | %t3 | extra
+copiar | parcial1 | - | %t7
+copiar | parcial2 | - | %t8
++ | %t7 | %t8 | %t6
+copiar | extra | - | %t9
++ | %t6 | %t9 | %t5
+/ | %t5 | 2 | %t4
+declarar | int | %t4 | promedio
+imprimir | 'Promedio: ' | - | -
+copiar | promedio | - | %t10
+imprimir | %t10 | - | -
+imprimir | '\n' | - | -
+retorno | 0 | - | -

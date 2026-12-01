@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="676">
+<rect width="100%" height="100%" fill="#181818"/>
+<g font-family="Consolas, monospace" font-size="14" fill="#c9c3cc" xml:space="preserve">
+<text x="20" y="25" fill="#b49bcb">Arbol de sintaxis abstracta</text>
+<text x="20" y="50">└── programa</text>
+<text x="20" y="73">    └── funcion main: int</text>
+<text x="20" y="96">        └── bloque</text>
+<text x="20" y="119">            ├── int parcial1</text>
+<text x="20" y="142">            │   └── operacion: +</text>
+<text x="20" y="165">            │       ├── int: 80</text>
+<text x="20" y="188">            │       └── int: 2</text>
+<text x="20" y="211">            ├── int parcial2</text>
+<text x="20" y="234">            │   └── int: 90</text>
+<text x="20" y="257">            ├── int extra</text>
+<text x="20" y="280">            │   └── operacion: +</text>
+<text x="20" y="303">            │       ├── int: 5</text>
+<text x="20" y="326">            │       └── double: 1.5</text>
+<text x="20" y="349">            ├── int promedio</text>
+<text x="20" y="372">            │   └── operacion: /</text>
+<text x="20" y="395">            │       ├── operacion: +</text>
+<text x="20" y="418">            │       │   ├── operacion: +</text>
+<text x="20" y="441">            │       │   │   ├── variable: parcial1</text>
+<text x="20" y="464">            │       │   │   └── variable: parcial2</text>
+<text x="20" y="487">            │       │   └── variable: extra</text>
+<text x="20" y="510">            │       └── int: 2</text>
+<text x="20" y="533">            ├── cout</text>
+<text x="20" y="556">            │   ├── string: Promedio: </text>
+<text x="20" y="579">            │   ├── variable: promedio</text>
+<text x="20" y="602">            │   └── endl</text>
+<text x="20" y="625">            └── return</text>
+<text x="20" y="648">                └── int: 0</text>
+</g>
+</svg>

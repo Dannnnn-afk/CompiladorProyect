@@ -1,0 +1,93 @@
+Tokens
+ Ln Col  Tipo         Texto
+  1   1  DIRECTIVA    '#include <iostream>'
+  2   1  using        'using'
+  2   7  namespace    'namespace'
+  2  17  std          'std'
+  2  20  ;            ';'
+  4   1  int          'int'
+  4   5  ID           'main'
+  4   9  (            '('
+  4  10  )            ')'
+  5   1  {            '{'
+  6   5  int          'int'
+  6   9  ID           'parcial1'
+  6  18  =            '='
+  6  20  INT          '80'
+  6  23  +            '+'
+  6  25  INT          '2'
+  6  26  ;            ';'
+  7   5  int          'int'
+  7   9  ID           'parcial2'
+  7  18  =            '='
+  7  20  INT          '90'
+  7  22  ;            ';'
+  8   5  int          'int'
+  8   9  ID           'extra'
+  8  15  =            '='
+  8  17  INT          '5'
+  8  19  +            '+'
+  8  21  DOUBLE       '1.5'
+  8  24  ;            ';'
+  9   5  int          'int'
+  9   9  ID           'promedio'
+  9  18  =            '='
+  9  20  (            '('
+  9  21  ID           'parcial1'
+  9  30  +            '+'
+  9  32  ID           'parcial2'
+  9  41  +            '+'
+  9  43  ID           'extra'
+  9  48  )            ')'
+  9  50  /            '/'
+  9  52  INT          '2'
+  9  54  ;            ';'
+ 10   5  cout         'cout'
+ 10  10  <<           '<<'
+ 10  13  STRING       '"Promedio: "'
+ 10  26  <<           '<<'
+ 10  29  ID           'promedio'
+ 10  38  <<           '<<'
+ 10  41  endl         'endl'
+ 10  45  ;            ';'
+ 11   5  return       'return'
+ 11  12  INT          '0'
+ 11  13  ;            ';'
+ 12   1  }            '}'
+ 13   1  FIN          ''
+
+Arbol sintactico
+└── programa
+    └── funcion main: int
+        └── bloque
+            ├── int parcial1
+            │   └── operacion: +
+            │       ├── int: 80
+            │       └── int: 2
+            ├── int parcial2
+            │   └── int: 90
+            ├── int extra
+            │   └── operacion: +
+            │       ├── int: 5
+            │       └── double: 1.5
+            ├── int promedio
+            │   └── operacion: /
+            │       ├── operacion: +
+            │       │   ├── operacion: +
+            │       │   │   ├── variable: parcial1
+            │       │   │   └── variable: parcial2
+            │       │   └── variable: extra
+            │       └── int: 2
+            ├── cout
+            │   ├── string: Promedio: 
+            │   ├── variable: promedio
+            │   └── endl
+            └── return
+                └── int: 0
+
+Tabla de simbolos
+Nombre               Tipo       Ambito                 Linea
+parcial1             int        funcion main 1         6
+parcial2             int        funcion main 1         7
+extra                int        funcion main 1         8
+promedio             int        funcion main 1         9

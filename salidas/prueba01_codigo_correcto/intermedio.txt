@@ -1,0 +1,179 @@
+int minima = 60
+%t1 = call main()
+fin
+funcion calcular_promedio [int a, int b] float
+%t3 = a
+%t4 = b
+%t2 = %t3 + %t4
+int suma = %t2
+%t6 = suma
+%t5 = %t6 / 2.0
+retorno %t5
+funcion main [] int
+int parcial1 = 80
+int parcial2 = 91
+%t8 = parcial1
+%t9 = parcial2
+%t7 = call calcular_promedio(%t8, %t9)
+float promedio = %t7
+int extra = 0
+abrir
+int i = 0
+L1:
+%t11 = i
+%t10 = %t11 < 3
+si_falso %t10 goto L2
+abrir
+%t13 = extra
+%t12 = %t13 + 2
+extra = %t12
+cerrar
+%t15 = i
+%t14 = %t15 + 1
+i = %t14
+goto L1
+L2:
+cerrar
+abrir
+L3:
+%t17 = extra
+%t16 = %t17 > 5
+si_falso %t16 goto L4
+abrir
+%t19 = extra
+%t18 = %t19 - 1
+extra = %t18
+cerrar
+goto L3
+L4:
+cerrar
+%t21 = promedio
+%t22 = minima
+%t20 = %t21 >= %t22
+bool aprobado = %t20
+bool pendiente = false
+imprimir 'Promedio: '
+%t23 = promedio
+imprimir %t23
+imprimir '\n'
+%t26 = aprobado
+%t25 = false
+si_falso %t26 goto L7
+%t28 = pendiente
+%t27 = !%t28
+%t25 = %t26 && %t27
+L7:
+%t24 = true
+si_verdadero %t25 goto L8
+%t30 = promedio
+%t29 = %t30 == 100
+%t24 = %t25 || %t29
+L8:
+si_falso %t24 goto L5
+abrir
+imprimir 'Estado: Aprobado'
+imprimir '\n'
+cerrar
+goto L6
+L5:
+abrir
+imprimir 'Estado: Reprobado'
+imprimir '\n'
+cerrar
+L6:
+imprimir 'Puntos extra: '
+%t31 = extra
+imprimir %t31
+imprimir '\n'
+retorno 0
+
+Cuadruplos
+Op | Arg. 1 | Arg. 2 | Destino
+declarar | int | 60 | minima
+llamar | main | [] | %t1
+fin | - | - | -
+funcion | calcular_promedio | [int a, int b] | float
+copiar | a | - | %t3
+copiar | b | - | %t4
++ | %t3 | %t4 | %t2
+declarar | int | %t2 | suma
+copiar | suma | - | %t6
+/ | %t6 | 2.0 | %t5
+retorno | %t5 | - | -
+funcion | main | [] | int
+declarar | int | 80 | parcial1
+declarar | int | 91 | parcial2
+copiar | parcial1 | - | %t8
+copiar | parcial2 | - | %t9
+llamar | calcular_promedio | [%t8, %t9] | %t7
+declarar | float | %t7 | promedio
+declarar | int | 0 | extra
+abrir | - | - | -
+declarar | int | 0 | i
+etiqueta | - | - | L1
+copiar | i | - | %t11
+< | %t11 | 3 | %t10
+si_falso | %t10 | - | L2
+abrir | - | - | -
+copiar | extra | - | %t13
++ | %t13 | 2 | %t12
+copiar | %t12 | - | extra
+cerrar | - | - | -
+copiar | i | - | %t15
++ | %t15 | 1 | %t14
+copiar | %t14 | - | i
+salto | - | - | L1
+etiqueta | - | - | L2
+cerrar | - | - | -
+abrir | - | - | -
+etiqueta | - | - | L3
+copiar | extra | - | %t17
+> | %t17 | 5 | %t16
+si_falso | %t16 | - | L4
+abrir | - | - | -
+copiar | extra | - | %t19
+- | %t19 | 1 | %t18
+copiar | %t18 | - | extra
+cerrar | - | - | -
+salto | - | - | L3
+etiqueta | - | - | L4
+cerrar | - | - | -
+copiar | promedio | - | %t21
+copiar | minima | - | %t22
+>= | %t21 | %t22 | %t20
+declarar | bool | %t20 | aprobado
+declarar | bool | false | pendiente
+imprimir | 'Promedio: ' | - | -
+copiar | promedio | - | %t23
+imprimir | %t23 | - | -
+imprimir | '\n' | - | -
+copiar | aprobado | - | %t26
+copiar | false | - | %t25
+si_falso | %t26 | - | L7
+copiar | pendiente | - | %t28
+u! | %t28 | - | %t27
+&& | %t26 | %t27 | %t25
+etiqueta | - | - | L7
+copiar | true | - | %t24
+si_verdadero | %t25 | - | L8
+copiar | promedio | - | %t30
+== | %t30 | 100 | %t29
+|| | %t25 | %t29 | %t24
+etiqueta | - | - | L8
+si_falso | %t24 | - | L5
+abrir | - | - | -
+imprimir | 'Estado: Aprobado' | - | -
+imprimir | '\n' | - | -
+cerrar | - | - | -
+salto | - | - | L6
+etiqueta | - | - | L5
+abrir | - | - | -
+imprimir | 'Estado: Reprobado' | - | -
+imprimir | '\n' | - | -
+cerrar | - | - | -
+etiqueta | - | - | L6
+imprimir | 'Puntos extra: ' | - | -
+copiar | extra | - | %t31
+imprimir | %t31 | - | -
+imprimir | '\n' | - | -
+retorno | 0 | - | -
