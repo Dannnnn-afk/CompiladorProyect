@@ -1,3 +1,5 @@
+"""Genera cuádruplos y posiciones de origen a partir del AST validado."""
+
 class GeneradorIntermedio:
     def __init__(self):
         self.codigo = []

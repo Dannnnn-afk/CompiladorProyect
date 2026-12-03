@@ -1,3 +1,5 @@
+"""Traduce cuádruplos a instrucciones de pseudoensamblador para la máquina virtual."""
+
 from codigo_intermedio import valor_texto
 
 # cada operador intermedio tiene una instruccion de la maquina virtual

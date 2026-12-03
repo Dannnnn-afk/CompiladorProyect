@@ -1,5 +1,7 @@
+"""Ejecuta pseudoensamblador con ámbitos, temporales, llamadas y errores localizados."""
+
 from analizador_semantico import calcular, convertir, tipo_resultado
-from interfaz import ErrorAnalisis
+from diagnosticos import ErrorAnalisis
 
 OPERADORES = {'ADD': '+', 'SUB': '-', 'MUL': '*', 'DIV': '/', 'MOD': '%',
               'AND': '&&', 'OR': '||', 'LT': '<', 'GT': '>', 'LE': '<=',
@@ -117,5 +119,8 @@ class MaquinaVirtual:
                     self.salida += str(valor)
                 pc += 1
             except (ValueError, TypeError, ArithmeticError, KeyError) as falla:
-                return ErrorAnalisis('EJECUCION', 'E01', linea, columna, str(falla), 'revisa esta operacion')
+                sugerencia = ('cambia el divisor por un valor diferente de cero'
+                              if op in ('DIV', 'MOD') and str(falla) == 'División entre cero.'
+                              else 'revisa esta operación y los valores utilizados')
+                return ErrorAnalisis('EJECUCION', 'E01', linea, columna, str(falla), sugerencia)
         return None

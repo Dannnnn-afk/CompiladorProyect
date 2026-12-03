@@ -1,5 +1,7 @@
+"""Construye el AST mediante descenso recursivo y recupera errores sintácticos."""
+
 from dataclasses import dataclass, field
-from interfaz import ErrorSintaxis, crear_error
+from diagnosticos import ErrorSintaxis, crear_error
 
 # cada parte del ast se guarda en un nodo con sus hijos
 @dataclass
@@ -41,8 +43,18 @@ class AnalizadorExpresiones:
         # si falta un simbolo obligatorio se explica donde esta el problema
         if self.es(tipo):
             return self.avanzar()
+        sugerencias = {
+            ";": "agrega ';' al final de la instrucción",
+            "(": "abre la expresión o lista de parámetros con '('",
+            ")": "cierra la expresión o lista de parámetros con ')'",
+            "{": "abre el bloque con '{'",
+            "}": "cierra el bloque con '}'",
+            "ID": "escribe un nombre válido",
+            "<<": "usa '<<' antes del valor que se mostrará",
+        }
         error = crear_error("SINTACTICO", "S01", self.ver(),
-            mensaje or f"se esperaba '{tipo}'", "revisa esta instruccion")
+            mensaje or f"se esperaba '{tipo}'",
+            sugerencias.get(tipo, f"escribe '{tipo}' en esta posición"))
         # si falta ; y ya cambio la linea, senalamos el final anterior
         if tipo == ";" and self.posicion > 0:
             anterior = self.lista_tokens[self.posicion - 1]
